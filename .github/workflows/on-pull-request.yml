@@ -6,4 +6,21 @@ jobs:
     uses: geostyler/workflows/.github/workflows/on-pull-request.yml@v1.0.2
     with:
       node-versions: '["22", "24"]'
-      test-command: 'bun test --coverage --coverage-reporter=lcov'
+      test-command: 'npm run test'
+  bun_test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout sources
+      uses: actions/checkout@v7
+
+    - name: Set up bun
+      uses: oven-sh/setup-bun@v2
+
+    - name: Install dependencies ⏬
+      run: |
+        sudo apt -y update
+        sudo apt install -y build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev
+        bun install
+
+    - name: Test code ✅
+      run: bun test --coverage --coverage-reporter=lcov
