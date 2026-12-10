@@ -6,4 +6,4 @@ jobs:
     uses: geostyler/workflows/.github/workflows/on-pull-request.yml@v1.0.2
     with:
       node-versions: '["22", "24"]'
-      test-command: 'npm run test'
+      test-command: 'bun test --coverage --coverage-reporter=lcov'
