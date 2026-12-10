@@ -1,4 +1,4 @@
-name: Release
+name: GeoStyler Legend release
 
 on:
   workflow_dispatch:
@@ -6,35 +6,23 @@ on:
     branches:
       - next
 
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
 jobs:
   release:
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
-      id-token: write
-    name: Release
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout sources 🔰
-        uses: actions/checkout@v6
+    uses: geostyler/workflows/.github/workflows/release.yml@v1.0.2
+    secrets:
+      github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up node
-        uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-
-      - name: Install dependencies ⏬
-        run: |
-          sudo apt -y update
-          sudo apt install -y build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev
-          npm ci
-
-      - name: Build artifacts 🏗️
-        run: npm run build
-
-      - id: semantic-release-step
-        name: Release with Semantic Release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+  notify-discord:
+    needs: release
+    if: needs.release.outputs.tag_name != ''
+    uses: geostyler/workflows/.github/workflows/notify-discord.yml@v1.0.2
+    with:
+      message: ${{ github.event.repository.name }} [${{ needs.release.outputs.tag_name }}](${{ github.event.repository.html_url }}/releases/tag/${{ needs.release.outputs.tag_name }}) has been released. 🚀
+    secrets:
+      discord-webhook: ${{ secrets.DISCORD_WEBHOOK }}
