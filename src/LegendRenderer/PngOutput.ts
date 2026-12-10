@@ -62,7 +62,10 @@ export default class PngOutput extends AbstractOutput {
     this.expandHeight(yPx + imgHeight);
     this.expandWidth(xPx + imgWidth);
     const image = new Image();
-    const imageLoaded = new Promise(resolve => image.onload = resolve);
+    const imageLoaded = new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error('Could not load legend image'));
+    });
     image.src = dataUrl;
     await imageLoaded;
     this.context.drawImage(image, xPx, yPx, imgWidth, imgHeight);

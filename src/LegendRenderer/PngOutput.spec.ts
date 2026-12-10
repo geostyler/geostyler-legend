@@ -7,7 +7,7 @@ import {
   SAMPLE_PNG_EVENTS,
   SAMPLE_PNG_EVENTS_HEIGHT_TOO_LOW
 } from '../fixtures/outputs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // TODO figure out a way to get the events from the canvas context
 // function getContextEvents(context: CanvasRenderingContext2D) {
@@ -45,6 +45,31 @@ describe('PngOutput', () => {
       });
     });
     describe('#addImage', () => {
+      // jsdom cannot load images in every runtime (e.g. bun), so simulate the load result
+      const originalSrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
+      const simulateImageLoad = (event: 'load' | 'error') => {
+        Object.defineProperty(HTMLImageElement.prototype, 'src', {
+          configurable: true,
+          get: () => SAMPLE_IMAGE_SRC,
+          set(this: HTMLImageElement) {
+            queueMicrotask(() => (event === 'load' ? this.onload : this.onerror)?.(new Event(event)));
+          }
+        });
+      };
+
+      beforeEach(() => {
+        simulateImageLoad('load');
+        (output.context.drawImage as any).mockImplementation(() => {});
+      });
+
+      afterEach(() => {
+        Object.defineProperty(HTMLImageElement.prototype, 'src', originalSrc);
+      });
+
+      it('rejects if the image cannot be loaded', async () => {
+        simulateImageLoad('error');
+        await expect(output.addImage(SAMPLE_IMAGE_SRC, 100, 50, 200, 250, false)).rejects.toThrow();
+      });
       it('inserts an image (no frame)', async () => {
         await output.addImage(SAMPLE_IMAGE_SRC, 100, 50, 200, 250, false);
         const calledImg = (output.context.drawImage as any).mock.calls[0][0];
