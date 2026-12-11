@@ -1,3 +1,24 @@
+## [6.0.0](https://github.com/geostyler/geostyler-legend/compare/v5.2.1...v6.0.0) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** Node.js ^22.22.2 or >=24.15 is now required.
+
+### Bug Fixes
+
+* adds timeout in test for legend renderer ([b71c5ab](https://github.com/geostyler/geostyler-legend/commit/b71c5ab567f002bf1048c24e76279f33fc68d649))
+* **test:** add explicit font size in svg rendering ([aba5d1c](https://github.com/geostyler/geostyler-legend/commit/aba5d1cdc9844a299b77312e11fd39a914deb2b1))
+* **test:** add missing arguments in method call ([33816bf](https://github.com/geostyler/geostyler-legend/commit/33816bf9b78b3d7e89a45d73211886d01ab44b35))
+* **test:** remove null cast as number for maxWidth ([bb3c769](https://github.com/geostyler/geostyler-legend/commit/bb3c769e8f9c442114309498ee27bb65ff45279e))
+* **types:** build new LegendConfiguration for legends from configs ([c52bbb8](https://github.com/geostyler/geostyler-legend/commit/c52bbb8f8ad7bdf18291ec240f40dfd046d86939))
+* **types:** fix d3 selection typing in SvgOutput ([092eba9](https://github.com/geostyler/geostyler-legend/commit/092eba9e870220dfb27aad9d796933900f4f1f52))
+* **types:** initialize canvas and context in PngOutput constructor ([c672852](https://github.com/geostyler/geostyler-legend/commit/c672852e9fc69c396ad6568310e93ff93ed54e30))
+* use bun test as test command ([2e59652](https://github.com/geostyler/geostyler-legend/commit/2e59652dab1dbc7d060c327354688085703a37d0))
+
+### Build System
+
+* **deps:** update dependencies ([a0492b4](https://github.com/geostyler/geostyler-legend/commit/a0492b4e2d089c5dabe08784a1cb2bb33ce3c5ec))
+
 ## [5.2.1](https://github.com/geostyler/geostyler-legend/compare/v5.2.0...v5.2.1) (2026-02-02)
 
 ### Bug Fixes
