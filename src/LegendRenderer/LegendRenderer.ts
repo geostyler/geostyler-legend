@@ -43,6 +43,7 @@ interface LegendsConfiguration {
 }
 
 const defaultIconSize: [number, number] = [45, 30];
+const IMAGE_LOAD_TIMEOUT_MS = 3000;
 
 /**
  * A class that can be used to render legends as images.
@@ -303,6 +304,7 @@ export class LegendRenderer {
     // Check if img is an HTMLImageElement before adding event listeners
     if (img instanceof HTMLImageElement) {
       const cleanup = () => {
+        clearTimeout(timeout);
         img.removeEventListener('error', onError);
         img.removeEventListener('load', onLoad);
       };
@@ -318,6 +320,9 @@ export class LegendRenderer {
 
       img.addEventListener('error', onError);
       img.addEventListener('load', onLoad);
+
+      // Some environments (e.g. jsdom) fire neither event for unloadable images, so never wait forever.
+      const timeout = setTimeout(onError, IMAGE_LOAD_TIMEOUT_MS);
 
       styleItemImage.load();
     } else {
