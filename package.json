@@ -51,7 +51,7 @@
     "@typescript-eslint/parser": "^8.72.0",
     "@vitejs/plugin-react": "^6.1.2",
     "@vitest/coverage-istanbul": "^5.0.5",
-    "canvas": "3.2.3",
+    "canvas": "3.2.5",
     "conventional-changelog-conventionalcommits": "^9.3.1",
     "conventional-commits-filter": "^6.0.1",
     "d3": "^7.9.0",
